@@ -7,7 +7,7 @@
     "scheme": "krifitapplication",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/kri-fit-mark.png"
     },
     "android": {
       "adaptiveIcon": {
@@ -25,7 +25,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/kri-fit-mark.png",
           "imageWidth": 76
         }
       ]
