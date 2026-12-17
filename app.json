@@ -4,14 +4,16 @@
     "slug": "kri-fit",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./assets/images/kri-fit-logo.png",
     "scheme": "krifitapplication",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/images/kri-fit-mark.png"
+      "icon": "./assets/images/kri-fit-logo.png"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE"
+        "foregroundImage": "./assets/images/kri-fit-logo.png",
+        "backgroundColor": "#FFFFFF"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.parth1upadhyay.KriFitApplication"
@@ -24,9 +26,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/kri-fit-mark.png",
-          "imageWidth": 76
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/images/kri-fit-logo.png",
+          "imageWidth": 200
         }
       ]
     ],
