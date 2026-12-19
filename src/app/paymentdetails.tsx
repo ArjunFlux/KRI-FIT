@@ -22,9 +22,8 @@ const API = 'https://app.loyaltyiz.com/functions/?f=';
 const COMPANY_ID = '40'; // KRI-FIT
 const LOGIN_ROUTE = '/'; // session missing
 const BACK_ROUTE = '/addtobank'; // Wireholic: dashboard.html / redeem points page
-// After a request is created it is listed on the Payment Status (Pending) screen.
-// The admin then moves it to Complete Payment (approved) or Cancel Payment (rejected).
-const PENDING_ROUTE = '/payment_status';
+const COMPLETE_ROUTE = '/complete_transaction'; // Wireholic: Complete Transaction.html?id=
+const FAILED_ROUTE = '/failed_transaction'; // Wireholic: Failed Transaction.html?id=
 
 /* ───────────── Theme (KRI-FIT, same as scan.tsx) ───────────── */
 const GREEN = '#0F5A2E';
@@ -280,21 +279,16 @@ export default function paymentdetails() {
 
       if (!htm) throw new Error('empty');
 
-      // response format: "<last_id> <status>"  (status 1 = request created)
-      const status = htm.split(' ')[1];
+      // response format: "<last_id> <status>"  (status 1 = success)
+      const parts = htm.split(' ');
+      const lastId = parts[0];
+      const status = parts[1];
 
-      if (String(status).trim() === '1') {
-        // request saved -> it now shows as Pending on the Payment Status screen
-        await AsyncStorage.multiRemove(['requested_point', 'requested_amount']);
-        router.replace(PENDING_ROUTE as any);
-        return;
-      }
-
-      // request was not created: stay here so the user can try again
-      setMsg('');
-      showSheet('error', 'Request Failed', 'Your payment request could not be created. Please try again.');
-      submittingRef.current = false;
-      setSubmitting(false);
+      await AsyncStorage.multiRemove(['requested_point', 'requested_amount']);
+      router.replace({
+        pathname: (String(status).trim() === '1' ? COMPLETE_ROUTE : FAILED_ROUTE) as any,
+        params: { id: lastId },
+      });
     } catch {
       setMsg('');
       showSheet(
