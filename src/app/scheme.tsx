@@ -5,9 +5,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
-    ActivityIndicator,
-    FlatList, Image, Modal, RefreshControl,
-    StatusBar, StyleSheet, Text, TouchableOpacity, View
+  ActivityIndicator,
+  FlatList, Image, Modal, RefreshControl,
+  StatusBar, StyleSheet, Text, TouchableOpacity, View
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Navbar from './components/navbar';
@@ -253,6 +253,18 @@ export default function SchemeScreen() {
           <Text style={s.title}>Offers & Schemes</Text>
         </View>
       </View>
+      <TouchableOpacity activeOpacity={0.85} onPress={() => router.push('/complete_scheme' as any)}>
+        <LinearGradient
+          colors={[GREEN_LIGHT, GREEN_DEEP]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={s.completeBtn}
+        >
+          <Ionicons name="checkmark-done-circle" size={20} color={GOLD} />
+          <Text style={s.btnText}>Complete Scheme</Text>
+          <Ionicons name="chevron-forward" size={16} color={GOLD} />
+        </LinearGradient>
+      </TouchableOpacity>
       {showBanner && completed.length > 0 && (
         <LinearGradient colors={[GREEN_LIGHT, GREEN_DEEP]} style={s.banner}>
           <Ionicons name="trophy" size={28} color={GOLD} />
@@ -386,6 +398,7 @@ const s = StyleSheet.create({
   banner: { ...row, gap: 12, padding: 16, borderRadius: 20, marginBottom: 16, borderWidth: 1, borderColor: GOLD },
   bannerTitle: { color: GOLD, fontSize: 13.5, fontWeight: '800' },
   bannerItem: { color: '#FFFFFF', fontSize: 12.5, marginTop: 3 },
+  completeBtn: { ...row, justifyContent: 'center', gap: 8, height: 48, borderRadius: 24, marginBottom: 16, borderWidth: 1, borderColor: GOLD },
 
   card: { ...card, borderRadius: 24, marginBottom: 16 },
   img: { width: '100%', height: 160, borderTopLeftRadius: 23, borderTopRightRadius: 23 },
