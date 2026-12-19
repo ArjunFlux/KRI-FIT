@@ -4,15 +4,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { usePathname, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
-    Animated,
-    Image,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Animated,
+  Image,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -58,6 +58,7 @@ const MENU_ITEMS: MenuItem[] = [
   { label: 'Latest Updates', icon: 'create-outline', route: '/latest_updates' },
   { label: 'Profile', icon: 'person-outline', route: ROUTES.profile },
   { label: 'Payment Details', icon: 'card-outline', route: '/bank_details' },
+  { label: 'Payment Status' , icon : 'card-sharp' , route : '/payment_status'},
   { label: 'Verification Request', icon: 'shield-checkmark-outline', route: '/verification_request' },
   { label: 'Contact Us', icon: 'call-outline', route: '/contact_us' },
   { label: 'Redeem Status', icon: 'gift-outline', route: '/redeem_status' },

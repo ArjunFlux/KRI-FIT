@@ -5,21 +5,21 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useRouter } from 'expo-router';
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
-    ActivityIndicator,
-    Animated,
-    Easing,
-    FlatList,
-    Image,
-    Modal,
-    Pressable,
-    RefreshControl,
-    StatusBar,
-    StyleProp,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-    ViewStyle,
+  ActivityIndicator,
+  Animated,
+  Easing,
+  FlatList,
+  Image,
+  Modal,
+  Pressable,
+  RefreshControl,
+  StatusBar,
+  StyleProp,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  ViewStyle,
 } from 'react-native';
 import Navbar from './components/navbar';
 import Sidebar from './components/sidebar';
@@ -516,21 +516,6 @@ export default function RewardStatusScreen() {
               </View>
               <Text style={styles.emptyTitle}>No pending rewards</Text>
               <Text style={styles.emptySub}>Rewards you redeem will wait here for approval.</Text>
-              <TouchableOpacity
-                activeOpacity={0.88}
-                onPress={() => router.push('/gift_rewards' as any)}
-                style={styles.emptyBtnWrap}
-              >
-                <LinearGradient
-                  colors={[GREEN_LIGHT, GREEN_DEEP]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.emptyBtn}
-                >
-                  <Ionicons name="gift" size={15} color={GOLD_BTN} style={{ marginRight: 8 }} />
-                  <Text style={styles.emptyBtnText}>Browse gifts</Text>
-                </LinearGradient>
-              </TouchableOpacity>
             </View>
           )
         }

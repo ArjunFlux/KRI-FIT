@@ -5,14 +5,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
-    ActivityIndicator,
-    Modal,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Modal,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import Navbar from './components/navbar';
 import Sidebar from './components/sidebar';
@@ -22,8 +22,9 @@ const API = 'https://app.loyaltyiz.com/functions/?f=';
 const COMPANY_ID = '40'; // KRI-FIT
 const LOGIN_ROUTE = '/'; // session missing
 const BACK_ROUTE = '/addtobank'; // Wireholic: dashboard.html / redeem points page
-const COMPLETE_ROUTE = '/complete_transaction'; // Wireholic: Complete Transaction.html?id=
-const FAILED_ROUTE = '/failed_transaction'; // Wireholic: Failed Transaction.html?id=
+// After a request is created it is listed on the Payment Status (Pending) screen.
+// The admin then moves it to Complete Payment (approved) or Cancel Payment (rejected).
+const PENDING_ROUTE = '/payment_status';
 
 /* ───────────── Theme (KRI-FIT, same as scan.tsx) ───────────── */
 const GREEN = '#0F5A2E';
@@ -269,8 +270,8 @@ export default function paymentdetails() {
       form.append('requested_point', requested_point ?? '');
       form.append('id', id ?? '');
       form.append('company_id', COMPANY_ID);
-
-      const res = await fetch(API + 'WASCreatepaymentrequest', {
+// Remove this and replace this with the given api 
+      const res = await fetch(API + 'WASCreatepaymentrequestkarco', {
         method: 'POST',
         body: form,
         signal: controller.signal,
@@ -279,16 +280,21 @@ export default function paymentdetails() {
 
       if (!htm) throw new Error('empty');
 
-      // response format: "<last_id> <status>"  (status 1 = success)
-      const parts = htm.split(' ');
-      const lastId = parts[0];
-      const status = parts[1];
+      // response format: "<last_id> <status>"  (status 1 = request created)
+      const status = htm.split(' ')[1];
 
-      await AsyncStorage.multiRemove(['requested_point', 'requested_amount']);
-      router.replace({
-        pathname: (String(status).trim() === '1' ? COMPLETE_ROUTE : FAILED_ROUTE) as any,
-        params: { id: lastId },
-      });
+      if (String(status).trim() === '1') {
+        // request saved -> it now shows as Pending on the Payment Status screen
+        await AsyncStorage.multiRemove(['requested_point', 'requested_amount']);
+        router.replace(PENDING_ROUTE as any);
+        return;
+      }
+
+      // request was not created: stay here so the user can try again
+      setMsg('');
+      showSheet('error', 'Request Failed', 'Your payment request could not be created. Please try again.');
+      submittingRef.current = false;
+      setSubmitting(false);
     } catch {
       setMsg('');
       showSheet(
